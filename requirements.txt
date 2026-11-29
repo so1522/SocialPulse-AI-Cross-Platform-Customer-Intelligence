@@ -1,0 +1,18 @@
+# Core Web & API
+flask>=3.0.0
+
+# Machine Learning & Scientific Computing
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.1.0
+
+# Deep Learning / Transformers (DistilBERT Sentiment & 8-Class Emotion)
+torch>=2.1.0
+transformers>=4.38.0
+accelerate>=0.27.0
+
+# Natural Language Processing
+nltk>=3.8.0
+
+# Visualization & Evaluation
+matplotlib>=3.8.0

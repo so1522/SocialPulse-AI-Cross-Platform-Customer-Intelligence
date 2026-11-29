@@ -1,0 +1,20 @@
+{
+  "split": {
+    "train": "80%",
+    "validation": "10%",
+    "test": "10%",
+    "test_samples": 6501
+  },
+  "sentiment_baseline": {
+    "accuracy": 0.8766,
+    "precision_macro": 0.8757,
+    "recall_macro": 0.8763,
+    "macro_f1": 0.876
+  },
+  "emotion_baseline": {
+    "accuracy": 0.7514,
+    "precision_macro": 0.73,
+    "recall_macro": 0.6793,
+    "macro_f1": 0.6987
+  }
+}

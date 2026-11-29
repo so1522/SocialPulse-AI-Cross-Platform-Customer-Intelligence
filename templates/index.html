@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SocialAI — Enterprise Social Intelligence Suite following end-to-end NLP/ML architecture" />
+    <title>SocialPulse AI — Sentiment &amp; Emotion Intelligence Suite</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <!-- Animated background ambient glow -->
+    <div class="bg-blobs" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Site Header -->
+    <header class="site-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">Social<span class="logo-accent">Pulse AI</span> <span class="version-badge">Linear SVC &bull; GoEmotions</span></span>
+            </div>
+            <p class="tagline">End-to-End Social Intelligence Architecture &bull; Twitter &bull; Reddit &bull; CSV</p>
+        </div>
+        <div class="header-right">
+            <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">🌙</button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        
+
+
+        <!-- SECTION 1: INPUT DATA SELECTION (Twitter, Reddit, CSV) -->
+        <section class="glass-card source-card">
+            <div class="card-header-row">
+                <div>
+                    <h2 class="card-title">1. Input Data Selection &amp; Collection</h2>
+                    <p class="card-subtitle">Select input stream for ingestion into the Unified Dataset corpus.</p>
+                </div>
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span> Ready to Ingest
+                </div>
+            </div>
+
+            <!-- Platform Selector Grid (Twitter, Reddit, CSV, Unified) -->
+            <div class="source-selector-grid-four">
+                <label class="source-item active" data-source="all">
+                    <input type="radio" name="source-choice" value="all" checked hidden>
+                    <span class="source-icon">🌐</span>
+                    <div class="source-info">
+                        <span class="source-name">Unified Dataset</span>
+                        <span class="source-desc">Twitter + Reddit combined</span>
+                    </div>
+                    <span class="source-check">✓</span>
+                </label>
+
+                <label class="source-item" data-source="twitter">
+                    <input type="radio" name="source-choice" value="twitter" hidden>
+                    <span class="source-icon">🐦</span>
+                    <div class="source-info">
+                        <span class="source-name">Twitter (X) Feed</span>
+                        <span class="source-desc">Real customer feedback &amp; tweets</span>
+                    </div>
+                    <span class="source-check">✓</span>
+                </label>
+
+                <label class="source-item" data-source="reddit">
+                    <input type="radio" name="source-choice" value="reddit" hidden>
+                    <span class="source-icon">🤖</span>
+                    <div class="source-info">
+                        <span class="source-name">Reddit Discussions</span>
+                        <span class="source-desc">GoEmotions authentic threads</span>
+                    </div>
+                    <span class="source-check">✓</span>
+                </label>
+
+                <label class="source-item" data-source="csv" id="card-csv-choice">
+                    <input type="radio" name="source-choice" value="csv" hidden>
+                    <span class="source-icon">📁</span>
+                    <div class="source-info">
+                        <span class="source-name">CSV File Ingestion</span>
+                        <span class="source-desc">Upload custom social feed</span>
+                    </div>
+                    <span class="source-check">✓</span>
+                </label>
+            </div>
+
+            <!-- Query Filter & Action Bar -->
+            <div class="query-action-bar">
+                <div class="query-input-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="query-keyword" placeholder="Filter by keyword (e.g. flight, customer service, delay, battery, price)..." />
+                </div>
+                <div class="action-buttons">
+                    <button type="button" class="btn-secondary" id="btn-toggle-upload">
+                        📂 CSV Ingestion Panel
+                    </button>
+                    <button type="button" class="btn-analyze" id="btn-run-pipeline">
+                        <span class="btn-text">⚡ Execute Pipeline &amp; Collect</span>
+                        <span class="btn-loader" id="btn-loader" hidden>
+                            <span class="spinner"></span> Processing Pipeline...
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Expandable CSV Upload Box -->
+            <div class="csv-upload-section hidden" id="csv-upload-section">
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-icon">📂</span>
+                    <p>Drag &amp; drop your CSV dataset here, or <label for="csv-file-input" class="file-link">browse files</label></p>
+                    <p class="drop-hint">Columns recognized: 'text', 'comment', 'sentence', 'tweet', 'body', 'author'</p>
+                    <input type="file" id="csv-file-input" accept=".csv" hidden>
+                </div>
+                <div id="csv-file-name" class="file-name-preview" hidden></div>
+            </div>
+
+            <div class="error-msg" id="pipeline-error" hidden></div>
+        </section>
+
+
+        <!-- SECTION 2: LIVE MODEL PLAYGROUND (Dual Pipeline Test) -->
+        <section class="glass-card playground-card">
+            <div class="card-head-compact">
+                <div>
+                    <h2 class="card-title">🧪 Live Playground: Test Dual AI/ML Pipeline</h2>
+                    <p class="card-subtitle">Type any social post to execute <strong>Text Preprocessing</strong> &rarr; <strong>Cleaned Text</strong> &rarr; <strong>TF-IDF &amp; Linear SVC</strong> &amp; <strong>Emotion Analysis</strong> in real-time.</p>
+                </div>
+                <span class="chip-tag primary">Interactive Demo</span>
+            </div>
+
+            <div class="playground-input-row">
+                <div class="playground-textarea-wrap">
+                    <textarea id="playground-input" rows="2" placeholder="Enter a tweet or comment (e.g., 'Loving the smooth performance and quick support! Best purchase ever! 😊🔥')"></textarea>
+                </div>
+                <div class="playground-btn-wrap">
+                    <button type="button" class="btn-analyze" id="btn-test-single">
+                        <span id="btn-test-text">⚡ Test Pipeline</span>
+                        <span id="btn-test-loader" class="spinner" hidden></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick sample buttons -->
+            <div class="sample-pills-row">
+                <span class="sample-pill-label">Try Samples:</span>
+                <button type="button" class="sample-pill" data-text="Flight delayed by 5 hours with zero customer service response. Absolute nightmare! 😡">⚠️ Flight Delay (Negative/Anger)</button>
+                <button type="button" class="sample-pill" data-text="Super impressed by the lightning speed and helpful staff! Best flight ever. 😊🚀">✨ Airline Praise (Positive/Joy)</button>
+                <button type="button" class="sample-pill" data-text="Boarded flight 402 on schedule. Typical standard seating as advertised.">📦 Routine Update (Neutral/Trust)</button>
+            </div>
+
+            <!-- Playground Results Display -->
+            <div class="playground-result-box hidden" id="playground-result-box">
+                <div class="dual-branch-results-grid">
+                    <!-- Preprocessing Column -->
+                    <div class="branch-card preproc-card">
+                        <div class="branch-card-header">
+                            <span class="branch-badge">Stage 1</span>
+                            <h4>Text Preprocessing &rarr; Cleaned Text</h4>
+                        </div>
+                        <div class="preproc-compare">
+                            <div class="text-pill-box">
+                                <span class="text-pill-label">Raw Text:</span>
+                                <p id="res-raw-text" class="text-pill-content">...</p>
+                            </div>
+                            <div class="text-pill-box clean">
+                                <span class="text-pill-label">Cleaned Text:</span>
+                                <p id="res-clean-text" class="text-pill-content mono">...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch A: Linear SVC Classifier -->
+                    <div class="branch-card sent-branch-card">
+                        <div class="branch-card-header">
+                            <span class="branch-badge branch-a-badge">Branch A: Sentiment</span>
+                            <h4>TF-IDF &bull; Linear SVC Classifier</h4>
+                        </div>
+                        <div class="prediction-main">
+                            <span class="pred-label">Predicted Sentiment:</span>
+                            <span class="pred-sentiment-badge" id="res-sentiment-badge">Positive</span>
+                            <div class="conf-bar-wrap">
+                                <span class="conf-text" id="res-sentiment-conf">Confidence: 98.4%</span>
+                                <div class="sent-bar-track">
+                                    <div class="sent-bar-fill pos" id="res-sentiment-bar" style="width: 98%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Branch B: Emotion Detection -->
+                    <div class="branch-card emo-branch-card">
+                        <div class="branch-card-header">
+                            <span class="branch-badge branch-b-badge">Branch B: Emotion</span>
+                            <h4>Emotion Analysis &bull; Detection</h4>
+                        </div>
+                        <div class="prediction-main">
+                            <span class="pred-label">Dominant Emotion:</span>
+                            <span class="pred-emotion-badge" id="res-emotion-badge">😊 Joy</span>
+                            <div class="top-emotions-list" id="res-top-emotions">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: EXECUTIVE KPIS & NET SENTIMENT SCORE -->
+        <section class="kpi-banner-grid" id="kpi-banner">
+            <div class="kpi-metric-card">
+                <span class="kpi-label">Unified Dataset Records</span>
+                <span class="kpi-number primary" id="kpi-total">60</span>
+                <span class="kpi-sub" id="kpi-sources-badge">Twitter &amp; Reddit</span>
+            </div>
+            <div class="kpi-metric-card">
+                <span class="kpi-label">Net Sentiment Score (NSS)</span>
+                <span class="kpi-number" id="kpi-nss">+12.5</span>
+                <span class="kpi-sub">% Positive minus % Negative</span>
+            </div>
+            <div class="kpi-metric-card">
+                <span class="kpi-label">Dominant Emotion</span>
+                <span class="kpi-number primary" id="kpi-dominant-emotion">Joy 😊</span>
+                <span class="kpi-sub" id="kpi-emotion-conf">Plutchik / GoEmotions Profile</span>
+            </div>
+            <div class="kpi-metric-card">
+                <span class="kpi-label">Linear SVC Engine</span>
+                <span class="kpi-number primary" style="font-size: 1.4rem;">Calibrated</span>
+                <span class="kpi-sub">3-Class (Pos/Neg/Neu)</span>
+            </div>
+        </section>
+
+
+        <!-- SECTION 4: CHARTS & VISUALIZATIONS (Dual Branches) -->
+        <div class="analytics-split-grid">
+            <!-- Sentiment Distribution & Confidence (Branch A) -->
+            <div class="glass-card">
+                <div class="card-head-compact">
+                    <h3 class="card-subtitle-bold">📊 Sentiment Distribution (Linear SVC)</h3>
+                    <span class="chip-tag">Branch A Output</span>
+                </div>
+                <div class="chart-container-center">
+                    <canvas id="sentiment-donut-chart" width="220" height="220"></canvas>
+                </div>
+                <div class="sentiment-bar-breakdown" id="sentiment-breakdown-bars">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- 8-Emotion Radar Spectrum (Branch B) -->
+            <div class="glass-card">
+                <div class="card-head-compact">
+                    <h3 class="card-subtitle-bold">🎭 8-Class Emotion Profile</h3>
+                    <span class="chip-tag">Branch B Output</span>
+                </div>
+                <div class="chart-container-center">
+                    <canvas id="emotion-radar-chart" width="250" height="250"></canvas>
+                </div>
+                <p class="chart-caption" id="emotion-insight-caption">Joy, anticipation, and trust dominate general discourse.</p>
+            </div>
+        </div>
+
+
+        <!-- SECTION 5: CROSS-PLATFORM BENCHMARK COMPARISON -->
+        <section class="glass-card">
+            <div class="card-head-compact">
+                <div>
+                    <h2 class="card-title">⚖️ Cross-Platform Benchmark (Twitter vs Reddit vs CSV)</h2>
+                    <p class="card-subtitle">Side-by-side comparison of user perception across ingested channels.</p>
+                </div>
+                <span class="chip-tag">Platform Comparison</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="benchmark-table" id="benchmark-table">
+                    <thead>
+                        <tr>
+                            <th>Platform Channel</th>
+                            <th>Volume</th>
+                            <th>Positive %</th>
+                            <th>Negative %</th>
+                            <th>Avg Engagement</th>
+                            <th>Channel Assessment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="benchmark-tbody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- SECTION 8: FINAL REPORT -->
+        <section class="glass-card genai-card">
+            <div class="genai-header">
+                <div>
+                    <div class="badge-genai">✨ Final Analytical Report</div>
+                    <h2 class="card-title" style="margin-top: 8px;">Executive Summary &amp; Recommendations</h2>
+                </div>
+                <div class="report-actions">
+                    <a href="/report/latest" id="btn-view-report" target="_blank" class="btn-secondary">
+                        📄 View Printable Executive Report
+                    </a>
+                    <button type="button" class="btn-secondary" id="btn-export-csv">
+                        ⬇️ Export Processed CSV Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Executive Summary Text Block -->
+            <div class="summary-highlight-box">
+                <div class="summary-status-tag" id="summary-health-tag">Status: Robust</div>
+                <p id="genai-executive-summary" class="summary-text">
+                    Loading executive analysis...
+                </p>
+            </div>
+        </section>
+
+
+        
+
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <p>&copy; 2026 SocialPulse AI Intelligence Suite &bull; End-to-End Linear SVC &amp; GoEmotions Social Analytics Pipeline</p>
+    </footer>
+
+    <!-- App JavaScript -->
+    <script src="/static/script.js"></script>
+</body>
+</html>
